@@ -189,6 +189,28 @@ tr.book td{padding:12px 10px}
 .brand{color:var(--ink);text-decoration:none}
 header nav a{color:var(--ink);text-decoration:none;font-size:15px;font-weight:600}
 header nav{display:flex !important}
+/* 머리말 메뉴 3개 + 소개, 문의 / 꼬리말 (사장님 12/6) */
+header.site{gap:32px}
+header.site .brand{margin-right:auto}
+header nav.main{gap:28px}
+header nav.main a{font-size:16px;font-weight:700}
+header nav.sub{gap:18px}
+header nav.sub a{font-size:14px;font-weight:500;color:var(--sub)}
+header nav a[aria-current]{color:var(--accent)}
+.sitefoot{border-top:1px solid var(--line);margin-top:40px;padding:40px;color:var(--sub);font-size:13px;line-height:1.7;text-align:center}
+.sitefoot .brand{font-size:24px;color:var(--ink);margin:0 0 12px}
+.sitefoot nav{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 22px;margin:0 0 16px}
+.sitefoot nav a{color:var(--ink);text-decoration:none;font-size:14px}
+.sitefoot p{margin:0 auto 6px;max-width:640px}
+@media (max-width:640px){
+  header.site{height:auto;flex-wrap:wrap;gap:6px 18px;padding:12px 20px}
+  header.site .brand{flex:1 0 100%}
+  header nav.main{gap:18px}
+  header nav.main a{font-size:15px}
+  header nav.sub{margin-left:auto;gap:12px}
+  header nav.sub a{font-size:13px}
+  .sitefoot{padding:32px 20px}
+}
 
 .list{max-width:1040px;margin:56px auto 0}
 .list h1{font-size:36px}
@@ -203,11 +225,21 @@ header nav{display:flex !important}
 .areas{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 32px}
 .areas a,.areas span{border:1px solid var(--line);border-radius:999px;padding:7px 16px;font-size:15px;text-decoration:none;color:var(--ink)}
 .areas span{color:var(--sub)}
-@media (max-width:640px){.post{grid-template-columns:1fr;gap:16px}.list h1{font-size:28px}}
+.menu3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:0 0 56px}
+.menu3 a{border:1px solid var(--line);border-radius:10px;padding:24px;text-decoration:none;color:var(--ink)}
+.menu3 b{display:block;font-size:20px;margin-bottom:6px}
+.menu3 span{font-size:15px;color:var(--sub);line-height:1.6}
+.menu3 a:hover{border-color:var(--accent)}
+.prose{max-width:720px;margin:56px auto 0}
+.prose h1{font-size:34px;margin-bottom:32px}
+.prose h2{font-size:22px;border-top:1px solid var(--line);padding-top:20px;margin:48px 0 16px}
+.prose p{margin:0 0 20px}
+@media (max-width:640px){.post{grid-template-columns:1fr;gap:16px}.list h1,.prose h1{font-size:28px}.menu3{grid-template-columns:1fr}}
 </style></head><body>
-<header class="site"><a class="brand" href="../../">May's Book &amp; Travel</a><nav><a href="../../japan/">일본</a></nav></header>
-<article><div class="list"><nav class="crumb"><a href="../../">홈</a><a href="../../japan/">일본</a><span>후쿠오카</span></nav><h1>후쿠오카 숙소</h1>
+<header class="site"><a class="brand" href="../../">May's Book &amp; Travel</a><nav class="main"><a href="../../stay/" aria-current="page">숙소</a><a href="../../tour/">투어</a><a href="../../prep/">여행 준비</a></nav><nav class="sub"><a href="../../about/">소개</a><a href="../../contact/">문의</a></nav></header>
+<article><div class="list"><nav class="crumb"><a href="../../">홈</a><a href="../../stay/">숙소</a><span>후쿠오카</span></nav><h1>후쿠오카 숙소</h1>
 <p class="lead">하카타역, 나카스, 텐진 숙소를 차례로 정리해요.</p><a class="post" href="../../japan/fukuoka/hakata-station-hotels/"><img src="../../japan/fukuoka/hakata-station-hotels/img/prince_lounge.webp" alt="프린스 스마트 인 하카타 라운지">
 <div><span class="cat">후쿠오카 숙소</span><b>하카타역 역세권 호텔 5곳, 위치와 방 크기, 대욕장, 조식 비교</b><p>출구 방향, 방 크기, 대욕장, 조식으로 고르는 하카타역 근처 호텔. 가족, 친구, 커플, 혼자 여행별로 정리했어요.</p></div></a>
 <p class="soon">호텔별 자세한 글(컴포트, KOKO, 프린스 스마트 인, 도큐 레이, 프레지던트)을 이어서 올릴 예정이에요.</p></div></article>
+<footer class="sitefoot"><p class="brand">May's Book &amp; Travel</p><nav><a href="../../stay/">숙소</a><a href="../../tour/">투어</a><a href="../../prep/">여행 준비</a><a href="../../about/">소개</a><a href="../../contact/">문의</a></nav><p>이 사이트의 일부 링크는 제휴 링크이며, 링크로 예약하면 사이트가 수수료를 받을 수 있어요. 예약하는 분이 내는 요금은 같아요.</p><p>© 2026 May's Book &amp; Travel</p></footer>
 </body></html>
