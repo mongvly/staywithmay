@@ -235,9 +235,7 @@ header nav a[aria-current]{color:var(--accent)}
 .post.thumb img{aspect-ratio:4/5}
 .post.noimg{grid-template-columns:1fr}
 .soon{color:var(--sub);font-size:15px;border-top:1px solid var(--line);padding-top:24px}
-.areas{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 32px}
-.areas a,.areas span{border:1px solid var(--line);border-radius:999px;padding:7px 16px;font-size:15px;text-decoration:none;color:var(--ink)}
-.areas span{color:var(--sub)}
+.areas{display:grid;grid-template-columns:repeat(3,1fr);gap:18px 40px;border-top:2px solid var(--ink);padding-top:18px;margin:0 0 40px}.areas dl{display:block;margin:0}.areas dt{font-size:13px;color:var(--sub);margin-bottom:6px}.areas dd{margin:0;font-size:17px;line-height:1.9}.areas a{display:inline-block;white-space:nowrap;color:var(--ink);text-decoration:none;margin-right:14px}.areas a:hover{color:var(--accent)}.areas small{color:#9aa0a8;font-size:13px;margin-left:3px}@media(max-width:640px){.areas{grid-template-columns:1fr 1fr;gap:14px 20px}}
 .menu3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:0 0 56px}
 .menu3 a{border:1px solid var(--line);border-radius:10px;padding:24px;text-decoration:none;color:var(--ink)}
 .menu3 b{display:block;font-size:20px;margin-bottom:6px}
@@ -331,6 +329,7 @@ article>.kl{max-width:none;margin:0 calc(50% - 50vw) -160px}
 <label>답장 받을 이메일<input type="email" name="email" required maxlength="120" autocomplete="email"></label>
 <label>문의 내용<textarea name="message" required rows="7" maxlength="3000"></textarea></label>
 <label class="agree"><input type="checkbox" required><span>이름, 이메일, 문의 내용을 답장에만 쓰고 답장 후 1년 안에 지우는 데 동의해요. <a href="../privacy/">개인정보처리방침</a></span></label>
+<label class="agree"><input type="checkbox" required><span>보내 주신 문의는 해외 서버(Web3Forms, Cloudflare, Google)를 거쳐 운영자 메일함으로 전달돼요. 이렇게 전달되는 데 동의해요.</span></label>
 <button type="submit" disabled>보내기</button>
 <p class="sent" role="status" aria-live="polite">문의창 연결을 마무리하고 있어요. 곧 보낼 수 있어요.</p>
 </form>
