@@ -323,15 +323,15 @@ article>.kl{max-width:none;margin:0 calc(50% - 50vw) -160px}
 <form class="ask" id="ask" action="https://api.web3forms.com/submit" method="POST">
 <input type="hidden" name="access_key" value="91b7cb6f-e529-4f13-baa0-29866267e493">
 <input type="hidden" name="subject" value="[트립네코 문의] 기타">
-<input type="hidden" name="보낸 페이지" value="">
-<input type="hidden" name="처음 들어온 곳" value="">
-<input type="hidden" name="첫 페이지" value="">
-<input type="hidden" name="기기" value="">
+<input type="hidden" name="page" value="">
+<input type="hidden" name="first_source" value="">
+<input type="hidden" name="landing_page" value="">
+<input type="hidden" name="device" value="">
 <input type="hidden" name="from_name" value="트립네코 문의창">
 <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off">
 <label>이름<input name="name" required maxlength="40" autocomplete="name"></label>
 <label>답장 받을 이메일<input type="email" name="email" required maxlength="120" autocomplete="email"></label>
-<label>문의 종류<select name="문의 종류" required><option value="">고르기</option><option>정보 수정</option><option>숙소 추천 요청</option><option>투어 추천 요청</option><option>카드 글</option><option>제휴 제안</option><option>기타</option></select></label>
+<label>문의 종류<select name="type" required><option value="">고르기</option><option>정보 수정</option><option>숙소 추천 요청</option><option>투어 추천 요청</option><option>카드 글</option><option>제휴 제안</option><option>기타</option></select></label>
 <label>문의 내용<textarea name="message" required rows="7" maxlength="3000"></textarea></label>
 <label class="agree"><input type="checkbox" required><span>이름, 이메일, 문의 내용을 답장에만 쓰고 답장 후 1년 안에 지우는 데 동의해요. <a href="../privacy/">개인정보처리방침</a></span></label>
 <label class="agree"><input type="checkbox" required><span>보내 주신 문의는 해외 서버(Web3Forms, Cloudflare, Google)를 거쳐 운영자 메일함으로 전달돼요. 이렇게 전달되는 데 동의해요.</span></label>
@@ -340,15 +340,15 @@ article>.kl{max-width:none;margin:0 calc(50% - 50vw) -160px}
 </form>
 <script>
 (function(){var f=document.getElementById('ask'),q=new URLSearchParams(location.search).get('from'),r=document.referrer;
-  var E=f.elements;E['보낸 페이지'].value=q||(r&&r.indexOf(location.host)>-1?r.replace(location.origin,''):'(바로 문의창)');
-  try{E['처음 들어온 곳'].value=sessionStorage.tn_in||'';E['첫 페이지'].value=sessionStorage.tn_land||'';}catch(_){}
-  E['기기'].value=/Mobi|Android|iPhone/i.test(navigator.userAgent)?'휴대폰':'PC';})();
+  var E=f.elements;E.page.value=q||(r&&r.indexOf(location.host)>-1?r.replace(location.origin,''):'(바로 문의창)');
+  try{E.first_source.value=sessionStorage.tn_in||'';E.landing_page.value=sessionStorage.tn_land||'';}catch(_){}
+  E.device.value=/Mobi|Android|iPhone/i.test(navigator.userAgent)?'휴대폰':'PC';})();
 document.getElementById('ask').addEventListener('submit',async function(e){
   e.preventDefault();var f=this,b=f.querySelector('button'),o=f.querySelector('.sent');
-  f.elements.subject.value='[트립네코 문의] '+f.elements['문의 종류'].value+' / '+f.elements.name.value;
+  f.elements.subject.value='[트립네코 문의] '+f.elements.type.value+' / '+f.elements.name.value;
   b.disabled=true;o.textContent='보내는 중이에요.';
-  try{var d=new FormData(f);var r=await fetch(f.action,{method:'POST',headers:{'Accept':'application/json'},body:d});var j=await r.json();
-    if(j.success){f.reset();dataLayer.push({event:'contact_submit',inquiry_type:d.get('문의 종류'),source_page:d.get('보낸 페이지'),first_source:d.get('처음 들어온 곳'),landing_page:d.get('첫 페이지'),device:d.get('기기')});o.textContent='잘 받았어요. 적어 주신 이메일로 답장할게요.';}else{o.textContent='보내지 못했어요. 잠시 뒤에 다시 시도해 주세요.';}
+  try{var d=Object.fromEntries(new FormData(f));var r=await fetch(f.action,{method:'POST',headers:{'Content-Type':'application/json; charset=utf-8','Accept':'application/json'},body:JSON.stringify(d)});var j=await r.json();
+    if(j.success){f.reset();dataLayer.push({event:'contact_submit',inquiry_type:d.type,source_page:d.page,first_source:d.first_source,landing_page:d.landing_page,device:d.device});o.textContent='잘 받았어요. 적어 주신 이메일로 답장할게요.';}else{o.textContent='보내지 못했어요. 잠시 뒤에 다시 시도해 주세요.';}
   }catch(_){o.textContent='보내지 못했어요. 잠시 뒤에 다시 시도해 주세요.';}
   b.disabled=false;
 });
