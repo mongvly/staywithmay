@@ -347,7 +347,7 @@ document.getElementById('ask').addEventListener('submit',async function(e){
   e.preventDefault();var f=this,b=f.querySelector('button'),o=f.querySelector('.sent');
   f.elements.subject.value='[트립네코 문의] '+f.elements.type.value+' / '+f.elements.name.value;
   b.disabled=true;o.textContent='보내는 중이에요.';
-  try{var d=Object.fromEntries(new FormData(f));var L={type:'Inquiry type',page:'Sent from page',first_source:'First source',landing_page:'Landing page',device:'Device'},m={};for(var k in d)m[L[k]||k]=d[k];var r=await fetch(f.action,{method:'POST',headers:{'Content-Type':'application/json; charset=utf-8','Accept':'application/json'},body:JSON.stringify(m)});var j=await r.json();
+  try{var d=Object.fromEntries(new FormData(f));var m={access_key:d.access_key,subject:d.subject,from_name:d.from_name,name:d.name,email:d.email,message:'문의 종류: '+d.type+'\n보낸 페이지: '+d.page+'\n처음 들어온 곳: '+d.first_source+'\n첫 페이지: '+d.landing_page+'\n기기: '+d.device+'\n\n[문의 내용]\n'+d.message};if(d.botcheck)m.botcheck=true;var r=await fetch(f.action,{method:'POST',headers:{'Content-Type':'application/json; charset=utf-8','Accept':'application/json'},body:JSON.stringify(m)});var j=await r.json();
     if(j.success){f.reset();dataLayer.push({event:'contact_submit',inquiry_type:d.type,source_page:d.page,first_source:d.first_source,landing_page:d.landing_page,device:d.device});o.textContent='잘 받았어요. 적어 주신 이메일로 답장할게요.';}else{o.textContent='보내지 못했어요. 잠시 뒤에 다시 시도해 주세요.';}
   }catch(_){o.textContent='보내지 못했어요. 잠시 뒤에 다시 시도해 주세요.';}
   b.disabled=false;
